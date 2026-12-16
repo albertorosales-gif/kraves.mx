@@ -389,19 +389,33 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5p
 .sample-card {
   position: absolute; left: 6%; right: 6%; top: 6%; height: 88%;
   background: #fbf7ef; color: var(--ink);
-  padding: 26px 30px; z-index: 2;
+  padding: 14px; z-index: 2;
   border: 1px solid rgb(15 22 64 / .15);
+  display: grid; grid-template-columns: 42% 1fr; gap: 22px;
   transition: transform .9s .25s var(--ease-out);
 }
-.card-dest { font-family: var(--display); font-weight: 800; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.02; letter-spacing: -.015em; margin-top: 8px; max-width: 10ch; }
-.sample-card dl { display: flex; gap: calc(var(--m) * 4); margin-top: calc(var(--m) * 2); }
+/* La postal: ilustración con marco de papel */
+.card-photo {
+  width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 20%;
+  outline: 1px solid rgb(15 22 64 / .18); outline-offset: -1px;
+}
+.card-text { padding: 44px 10px 8px 0; display: flex; flex-direction: column; min-width: 0; }
+.card-dest { font-family: var(--display); font-weight: 800; font-size: clamp(1.75rem, 3.4vw, 2.25rem); line-height: 1.02; letter-spacing: -.015em; max-width: 10ch; text-wrap: balance; }
+.card-state {
+  margin-top: 6px; font-family: var(--label); font-weight: 500; font-size: .8125rem;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft);
+}
+.sample-card dl { display: grid; gap: 6px; margin-top: calc(var(--m) * 2); }
+.sample-card dl div { display: flex; gap: 12px; align-items: baseline; }
+.sample-card dt { min-width: 4.25em; }
 .sample-card dt { font-size: .875rem; color: var(--ink-soft); }
 .sample-card dd { font-weight: 700; }
 .card-note { margin-top: calc(var(--m) * 2); font-size: .9375rem; color: var(--ink-soft); max-width: 44ch; }
 .muestra {
   position: absolute; right: 22px; top: 22px; transform: rotate(8deg);
   font-family: var(--label); font-weight: 500; font-size: .875rem; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--violeta); border: 2.5px solid var(--violeta); padding: 2px 10px; opacity: .85;
+  color: var(--violeta); border: 2.5px solid var(--violeta); padding: 2px 10px; opacity: .9;
+  background: rgb(251 247 239 / .88);
 }
 .sample-pocket {
   position: absolute; inset: 0; z-index: 3;
@@ -436,16 +450,19 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5p
 }
 @media (max-width: 900px) {
   .sample { grid-template-columns: 1fr; }
-  .sample-env { aspect-ratio: 4 / 3; }
-  .sample-env[data-open="true"] { margin-top: calc(min(620px, 100%) * .74); }
+  .sample-env { aspect-ratio: 1 / 1; }
+  .sample-env[data-open="true"] { margin-top: calc(min(620px, 100%) * .84); }
   .sample-env[data-open="true"] .sample-card { transform: translateY(-100%); }
-  .sample-card dl { gap: 20px; }
   .sample-card dd { white-space: nowrap; font-size: 1rem; }
-  .card-dest { font-size: 2rem; max-width: 8ch; }
-  .sample-card { padding: 18px 20px; }
-  .muestra { right: 14px; top: 14px; font-size: 1rem; }
-  .card-note { font-size: .875rem; margin-top: 12px; }
-  .sample-card dl { margin-top: 12px; }
+  .card-dest { font-size: 1.375rem; max-width: none; }
+  .card-state { font-size: .75rem; margin-top: 4px; }
+  .sample-card { padding: 12px; grid-template-columns: 1fr; grid-template-rows: 40% 1fr; gap: 10px; }
+  .card-photo { object-position: 50% 45%; }
+  .sample-card dl { display: flex; gap: 20px; margin-top: 10px; }
+  .sample-card dl div { display: block; }
+  .card-text { padding: 0 4px; }
+  .muestra { right: 12px; top: 12px; font-size: .75rem; }
+  .card-note { font-size: .8125rem; margin-top: 10px; line-height: 1.35; }
 }
 
 /* ---------- Plenitud: la postal ---------- */
@@ -822,13 +839,17 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5p
       <div class="sample-env" id="sobre-ejemplo" data-open="false">
         <div class="sample-back" aria-hidden="true"></div>
         <div class="sample-card" aria-live="polite">
-          <span class="muestra">Muestra</span>
-          <p class="card-dest" id="destino-ejemplo">Bernal, Querétaro</p>
-          <dl>
-            <div><dt>Salida</dt><dd>Ciudad de México</dd></div>
-            <div><dt>Cuándo</dt><dd>En 48 horas</dd></div>
-          </dl>
-          <p class="card-note">Ejemplo ilustrativo, no es un viaje programado.</p>
+          <img class="card-photo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMzAwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjMwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJJbHVzdHJhY2nDs24gZGUgbGEgUGFycm9xdWlhIGRlIFNhbiBNaWd1ZWwgZGUgQWxsZW5kZSBhbCBhdGFyZGVjZXIiPgogIDx0aXRsZT5QYXJyb3F1aWEgZGUgU2FuIE1pZ3VlbCBkZSBBbGxlbmRlIGFsIGF0YXJkZWNlcjwvdGl0bGU+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNpZWxvIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFGMkE2QiIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii4zOCIgc3RvcC1jb2xvcj0iIzhFNUE4QyIvPgogICAgICA8c3RvcCBvZmZzZXQ9Ii43IiBzdG9wLWNvbG9yPSIjRUM3QTk4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0Y3QzlBOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY2FudGVyYSIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjAiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGMDlBODYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNFNDU3N0YiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjQjg0NDVGIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPCEtLSBSZW1hdGUgZ8OzdGljbzogdW4gcGluw6FjdWxvIC0tPgogICAgPHBhdGggaWQ9InBpbiIgZD0iTTAgMCBsMyAtMTYgbDMgMTYgeiIvPgogIDwvZGVmcz4KCiAgPCEtLSBDaWVsbywgZXN0cmVsbGFzIHkgc29sIC0tPgogIDxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMzAwIiBmaWxsPSJ1cmwoI2NpZWxvKSIvPgogIDxnIGZpbGw9IiNGNUVGRTMiPgogICAgPGNpcmNsZSBjeD0iMjgiIGN5PSIyNiIgcj0iMS4yIi8+PGNpcmNsZSBjeD0iNjIiIGN5PSIxNCIgcj0iLjkiLz48Y2lyY2xlIGN4PSIxOTYiIGN5PSIyMiIgcj0iMS4zIi8+CiAgICA8Y2lyY2xlIGN4PSIyMTgiIGN5PSI0OCIgcj0iLjgiLz48Y2lyY2xlIGN4PSI0NCIgY3k9IjU4IiByPSIuOCIvPjxjaXJjbGUgY3g9IjE3MCIgY3k9IjgiIHI9Ii45Ii8+CiAgPC9nPgogIDxjaXJjbGUgY3g9IjE4NiIgY3k9IjE5NiIgcj0iMzQiIGZpbGw9IiNGQkUzQzgiIG9wYWNpdHk9Ii44NSIvPgoKICA8IS0tIENlcnJvcyBsZWphbm9zIC0tPgogIDxwYXRoIGQ9Ik0wIDIxNCBxNDAgLTIyIDgwIC04IHQ5MCAtNiB0NzAgNCBWMzAwIEgwIFoiIGZpbGw9IiNCODZBODYiIG9wYWNpdHk9Ii41NSIvPgoKICA8IS0tIEPDunB1bGEgZGVsIHRlbXBsbywgYXRyw6FzIGEgbGEgZGVyZWNoYSAtLT4KICA8ZyBmaWxsPSIjQzk1MDZFIj4KICAgIDxyZWN0IHg9IjE2MCIgeT0iMTk2IiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiLz4KICAgIDxwYXRoIGQ9Ik0xNjAgMTk4IHEyMCAtNDAgNDAgMCB6Ii8+CiAgICA8cmVjdCB4PSIxNzUiIHk9IjE2NCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjE2Ii8+CiAgICA8cGF0aCBkPSJNMTczIDE2NiBsNyAtMTEgbDcgMTEgeiIvPgogIDwvZz4KICA8cGF0aCBkPSJNMTY0IDE5OCBxMTYgLTMyIDMyIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0Y1RUZFMyIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIuNSIvPgoKICA8IS0tIFRvcnJlIGxhdGVyYWwgaXpxdWllcmRhIC0tPgogIDxnPgogICAgPHJlY3QgeD0iNTgiIHk9IjE4MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjgwIiBmaWxsPSJ1cmwoI2NhbnRlcmEpIi8+CiAgICA8cmVjdCB4PSI2MiIgeT0iMTU2IiB3aWR0aD0iMjIiIGhlaWdodD0iMjYiIGZpbGw9InVybCgjY2FudGVyYSkiLz4KICAgIDxwYXRoIGQ9Ik02NCAxNTggbDkgLTM0IGw5IDM0IHoiIGZpbGw9IiNFNDU3N0YiLz4KICAgIDx1c2UgaHJlZj0iI3BpbiIgeD0iNTYiIHk9IjE4MiIgZmlsbD0iI0YwOUE4NiIvPjx1c2UgaHJlZj0iI3BpbiIgeD0iODQiIHk9IjE4MiIgZmlsbD0iI0I4NDQ1RiIvPgogICAgPHBhdGggZD0iTTY5IDE3NiB2LTggcTQgLTcgOCAwIHY4IHoiIGZpbGw9IiM1QjIzNDAiLz4KICA8L2c+CgogIDwhLS0gVG9ycmUgcHJpbmNpcGFsOiBwaXNvcyBnw7N0aWNvcyBxdWUgc2UgYW5nb3N0YW4gLS0+CiAgPGc+CiAgICA8cmVjdCB4PSI4OCIgeT0iMTc2IiB3aWR0aD0iNjQiIGhlaWdodD0iOTAiIGZpbGw9InVybCgjY2FudGVyYSkiLz4KICAgIDxyZWN0IHg9Ijk1IiB5PSIxMzgiIHdpZHRoPSI1MCIgaGVpZ2h0PSI0MCIgZmlsbD0idXJsKCNjYW50ZXJhKSIvPgogICAgPHJlY3QgeD0iMTAyIiB5PSIxMDYiIHdpZHRoPSIzNiIgaGVpZ2h0PSIzNCIgZmlsbD0idXJsKCNjYW50ZXJhKSIvPgogICAgPHJlY3QgeD0iMTA4IiB5PSI4MCIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI4IiBmaWxsPSJ1cmwoI2NhbnRlcmEpIi8+CiAgICA8cGF0aCBkPSJNMTA5IDgyIGwxMSAtNTIgbDExIDUyIHoiIGZpbGw9IiNFNDU3N0YiLz4KICAgIDxwYXRoIGQ9Ik0xMjAgMzAgbDExIDUyIGgtNSB6IiBmaWxsPSIjQjg0NDVGIi8+CiAgICA8IS0tIENydXogLS0+CiAgICA8cGF0aCBkPSJNMTIwIDMwIHYtMTQgTTExNSAyMSBoMTAiIHN0cm9rZT0iI0Y1RUZFMyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPCEtLSBQaW7DoWN1bG9zIGVuIGNhZGEgcGlzbyAtLT4KICAgIDxnIGZpbGw9IiNGMDlBODYiPgogICAgICA8dXNlIGhyZWY9IiNwaW4iIHg9Ijg2IiB5PSIxNzgiLz48dXNlIGhyZWY9IiNwaW4iIHg9IjEwNCIgeT0iMTc4Ii8+CiAgICAgIDx1c2UgaHJlZj0iI3BpbiIgeD0iOTMiIHk9IjE0MCIvPjx1c2UgaHJlZj0iI3BpbiIgeD0iMTAwIiB5PSIxMDgiLz48dXNlIGhyZWY9IiNwaW4iIHg9IjEwNiIgeT0iODIiLz4KICAgIDwvZz4KICAgIDxnIGZpbGw9IiNCODQ0NUYiPgogICAgICA8dXNlIGhyZWY9IiNwaW4iIHg9IjE0OCIgeT0iMTc4Ii8+PHVzZSBocmVmPSIjcGluIiB4PSIxMzAiIHk9IjE3OCIvPgogICAgICA8dXNlIGhyZWY9IiNwaW4iIHg9IjE0MSIgeT0iMTQwIi8+PHVzZSBocmVmPSIjcGluIiB4PSIxMzQiIHk9IjEwOCIvPjx1c2UgaHJlZj0iI3BpbiIgeD0iMTI4IiB5PSI4MiIvPgogICAgPC9nPgogICAgPCEtLSBWZW50YW5hcyBvaml2YWxlcyAtLT4KICAgIDxnIGZpbGw9IiM1QjIzNDAiPgogICAgICA8cGF0aCBkPSJNMTE0IDEwNCB2LTEyIHE2IC0xMCAxMiAwIHYxMiB6Ii8+CiAgICAgIDxwYXRoIGQ9Ik0xMDYgMTM0IHYtMTQgcTUgLTkgMTAgMCB2MTQgeiIvPjxwYXRoIGQ9Ik0xMjQgMTM0IHYtMTQgcTUgLTkgMTAgMCB2MTQgeiIvPgogICAgICA8cGF0aCBkPSJNMTAxIDE3MCB2LTE4IHE2IC0xMSAxMiAwIHYxOCB6Ii8+PHBhdGggZD0iTTEyNyAxNzAgdi0xOCBxNiAtMTEgMTIgMCB2MTggeiIvPgogICAgICA8cGF0aCBkPSJNMTA4IDI2NiB2LTM0IHExMiAtMjIgMjQgMCB2MzQgeiIvPgogICAgPC9nPgogICAgPGNpcmNsZSBjeD0iMTIwIiBjeT0iMjA0IiByPSI3IiBmaWxsPSJub25lIiBzdHJva2U9IiM1QjIzNDAiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8IS0tIE1vbGR1cmFzIGhvcml6b250YWxlcyAtLT4KICAgIDxnIHN0cm9rZT0iI0Y1RUZFMyIgc3Ryb2tlLXdpZHRoPSIxIiBvcGFjaXR5PSIuNTUiPgogICAgICA8cGF0aCBkPSJNODggMTc2IGg2NCBNOTUgMTM4IGg1MCBNMTAyIDEwNiBoMzYgTTEwOCA4MCBoMjQiLz4KICAgIDwvZz4KICA8L2c+CgogIDwhLS0gQ2FzYXMgZGVsIGNlbnRybywgZGUgY29sb3JlcyAtLT4KICA8Zz4KICAgIDxyZWN0IHg9IjAiIHk9IjIzNiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjY0IiBmaWxsPSIjRTNBODU3Ii8+CiAgICA8cmVjdCB4PSI0NiIgeT0iMjUwIiB3aWR0aD0iNDAiIGhlaWdodD0iNTAiIGZpbGw9IiNDODU1M0QiLz4KICAgIDxyZWN0IHg9IjE1MiIgeT0iMjQ2IiB3aWR0aD0iNDQiIGhlaWdodD0iNTQiIGZpbGw9IiNFM0E4NTciLz4KICAgIDxyZWN0IHg9IjE5NiIgeT0iMjMyIiB3aWR0aD0iNDQiIGhlaWdodD0iNjgiIGZpbGw9IiNDODU1M0QiLz4KICAgIDxyZWN0IHg9Ijg2IiB5PSIyNjQiIHdpZHRoPSI2NiIgaGVpZ2h0PSIzNiIgZmlsbD0iI0Y1RUZFMyIvPgogICAgPGcgZmlsbD0iIzVCMjM0MCI+CiAgICAgIDxyZWN0IHg9IjEwIiB5PSIyNTAiIHdpZHRoPSI5IiBoZWlnaHQ9IjE0Ii8+PHJlY3QgeD0iMjciIHk9IjI1MCIgd2lkdGg9IjkiIGhlaWdodD0iMTQiLz4KICAgICAgPHJlY3QgeD0iNTgiIHk9IjI2MiIgd2lkdGg9IjgiIGhlaWdodD0iMTIiLz4KICAgICAgPHJlY3QgeD0iMTY0IiB5PSIyNTgiIHdpZHRoPSI4IiBoZWlnaHQ9IjEyIi8+PHJlY3QgeD0iMTc4IiB5PSIyNTgiIHdpZHRoPSI4IiBoZWlnaHQ9IjEyIi8+CiAgICAgIDxyZWN0IHg9IjIwOCIgeT0iMjQ2IiB3aWR0aD0iOSIgaGVpZ2h0PSIxNCIvPjxyZWN0IHg9IjIyNCIgeT0iMjQ2IiB3aWR0aD0iOSIgaGVpZ2h0PSIxNCIvPgogICAgICA8cGF0aCBkPSJNMTEyIDMwMCB2LTIwIHE4IC0xMCAxNiAwIHYyMCB6Ii8+CiAgICA8L2c+CiAgICA8IS0tIENvcm5pc2FzIC0tPgogICAgPGcgZmlsbD0iI0Y1RUZFMyIgb3BhY2l0eT0iLjciPgogICAgICA8cmVjdCB4PSIwIiB5PSIyMzYiIHdpZHRoPSI0NiIgaGVpZ2h0PSIzIi8+PHJlY3QgeD0iNDYiIHk9IjI1MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjMiLz4KICAgICAgPHJlY3QgeD0iMTUyIiB5PSIyNDYiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzIi8+PHJlY3QgeD0iMTk2IiB5PSIyMzIiIHdpZHRoPSI0NCIgaGVpZ2h0PSIzIi8+CiAgICA8L2c+CiAgPC9nPgoKICA8IS0tIEJ1Z2FtYmlsaWFzIC0tPgogIDxnIGZpbGw9IiNFNDU3N0YiPgogICAgPGNpcmNsZSBjeD0iNDAiIGN5PSIyMzgiIHI9IjciLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjI0NCIgcj0iNiIvPjxjaXJjbGUgY3g9IjM0IiBjeT0iMjQ2IiByPSI1Ii8+CiAgICA8Y2lyY2xlIGN4PSIxOTgiIGN5PSIyMzYiIHI9IjciLz48Y2lyY2xlIGN4PSIyMDYiIGN5PSIyNDIiIHI9IjUiLz48Y2lyY2xlIGN4PSIxOTAiIGN5PSIyNDIiIHI9IjUiLz4KICAgIDxjaXJjbGUgY3g9IjE1MCIgY3k9IjI1MCIgcj0iNSIvPjxjaXJjbGUgY3g9IjE1NiIgY3k9IjI1NiIgcj0iNCIvPgogIDwvZz4KICA8ZyBmaWxsPSIjQjg0NDVGIj4KICAgIDxjaXJjbGUgY3g9IjQ0IiBjeT0iMjUwIiByPSIzIi8+PGNpcmNsZSBjeD0iMjAyIiBjeT0iMjQ4IiByPSIzIi8+PGNpcmNsZSBjeD0iMTUzIiBjeT0iMjYxIiByPSIyLjUiLz4KICA8L2c+Cjwvc3ZnPgo=" alt="Ilustración de la Parroquia de San Miguel de Allende al atardecer" width="240" height="300">
+          <div class="card-text">
+            <span class="muestra">Muestra</span>
+            <p class="card-dest" id="destino-ejemplo">San Miguel de Allende</p>
+            <p class="card-state">Guanajuato</p>
+            <dl>
+              <div><dt>Salida</dt><dd>Ciudad de México</dd></div>
+              <div><dt>Cuándo</dt><dd>En 48 horas</dd></div>
+            </dl>
+            <p class="card-note">Ejemplo ilustrativo, no es un viaje programado.</p>
+          </div>
         </div>
         <div class="sample-pocket" aria-hidden="true"></div>
         <div class="sample-flap" aria-hidden="true"><span class="seal">K</span></div>
