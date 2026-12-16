@@ -512,6 +512,22 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5p
   .pc-line { display: none; }
 }
 
+/* ---------- Invitación: Viaje a Ciegas ---------- */
+.dare { padding: clamp(24px, 4vw, 48px) clamp(16px, 5vw, 64px) 0; }
+.dare-inner {
+  max-width: 1180px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(24px, 5vw, 80px); align-items: end;
+  padding: clamp(32px, 5vw, 64px) 0;
+  border-block: 1px dashed rgb(185 193 236 / .45);
+}
+.dare-body p { font-size: 1.25rem; color: var(--tinta-soft); max-width: 34ch; }
+.dare-body .ticket { margin-top: calc(var(--m) * 3); }
+@media (max-width: 820px) {
+  .dare-inner { grid-template-columns: 1fr; }
+  .dare-body .ticket { display: flex; width: 100%; }
+}
+
 /* ---------- Contacto ---------- */
 .contact {
   max-width: 1308px; margin: 0 auto;
@@ -573,6 +589,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5p
 @media (max-width: 820px) { .foot-logo img { width: 220px; } }
 .foot a { color: var(--papel); }
 .foot-small { font-size: .875rem; margin-top: var(--m); }
+.foot-pixel { margin-top: 0; max-width: 60ch; }
 
 /* ---------- Sobrino: botón flotante ---------- */
 .sobrino {
@@ -695,6 +712,11 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5p
   font-size: clamp(1.375rem, 2.6vw, 1.625rem); line-height: 1.15; letter-spacing: -.01em;
   margin-top: calc(var(--m) * 6);
 }
+.legal h3 {
+  font-family: var(--display); font-weight: 800;
+  font-size: 1.25rem; line-height: 1.2; margin-top: calc(var(--m) * 4);
+}
+.legal code { font-family: var(--label); font-size: .95em; }
 .legal p, .legal li { font-size: 1.125rem; line-height: 1.6; max-width: 68ch; }
 .legal p { margin-top: calc(var(--m) * 2); }
 .legal ul { margin-top: calc(var(--m) * 1.5); padding-left: 1.25em; }
@@ -895,6 +917,17 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5p
       </article>
     </section>
 
+    <!-- Invitación: Viaje a Ciegas -->
+    <section class="dare" id="viaje-a-ciegas" aria-labelledby="dare-t">
+      <div class="dare-inner">
+        <h2 id="dare-t" class="section-title">¿Te atreves a un Viaje a Ciegas?</h2>
+        <div class="dare-body">
+          <p>Tú pones las fechas. Nosotros, todo lo demás. Descubres a dónde vas 48 horas antes.</p>
+          <a class="ticket" href="https://v89j5.share.hsforms.com/2FaK5uxs_R4K0msMQZwNiBw" target="_blank" rel="noopener">Cuéntanos en 30 segundos</a>
+        </div>
+      </div>
+    </section>
+
     <!-- Contacto -->
     <section class="contact" id="contacto" aria-labelledby="contacto-t">
       <div class="contact-copy">
@@ -915,6 +948,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5p
     <p class="foot-logo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjkyIDM3IDgzMCAyNTUiIHdpZHRoPSI4MzAiIGhlaWdodD0iMjU1IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IktSQVZFUyI+PHRpdGxlPktSQVZFUzwvdGl0bGU+PGRlZnM+PHBhdHRlcm4gaWQ9Imt2LXN0cmlwZSIgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBwYXR0ZXJuVHJhbnNmb3JtPSJyb3RhdGUoLTQ1KSI+PHJlY3Qgd2lkdGg9IjE0IiBoZWlnaHQ9IjU2IiBmaWxsPSIjRTQ1NzdGIi8+PHJlY3QgeD0iMjgiIHdpZHRoPSIxNCIgaGVpZ2h0PSI1NiIgZmlsbD0iI0Y1RUZFMyIvPjwvcGF0dGVybj48L2RlZnM+PHBhdGggZmlsbD0iI0Y1RUZFMyIgZD0iTTE2My41OCAxODguNzMgMjA0LjEgMTQ2LjEyUTIxMC4wOCAxNDAuMDMgMjExLjgyIDEzNC4xNVEyMTMuNTcgMTI4LjI3IDIxMS40MSAxMjMuODFRMjA5LjI2IDExOS4zNiAyMDMuMzMgMTE3LjY0TDIwMC45MyAxMTcuMDZRMjAwLjM3IDExNi45IDIwMC4xNiAxMTYuNzRRMTk5Ljk1IDExNi41NyAxOTkuOTUgMTE2LjI1UTE5OS45NSAxMTYgMjAwLjE2IDExNS44UTIwMC4zNyAxMTUuNiAyMDAuNzcgMTE1LjZIMjQxLjczUTI0Mi4xNCAxMTUuNiAyNDIuMzQgMTE1Ljc2UTI0Mi41NCAxMTUuOTMgMjQyLjU0IDExNi4xOFEyNDIuNTQgMTE2LjU3IDI0Mi4yNiAxMTYuNzRRMjQxLjk3IDExNi45MiAyNDEuNTcgMTE3LjA3UTIzOS4xNCAxMTguMDkgMjM2LjM3IDExOS43N1EyMzMuNTkgMTIxLjQ1IDIyOS43MiAxMjQuNTVRMjI1Ljg2IDEyNy42NiAyMjAuMjggMTMyLjg1UTIxNC43MSAxMzguMDUgMjA2LjYyIDE0Ni4yNUwxNjQuMzggMTkwLjYzWk0xNzcuNDIgMTc0Ljc5IDIwMS41OCAxNTEuMDQgMjM4Ljk3IDIyNi43UTI0MS4wOCAyMzAuOTMgMjQyLjU0IDIzMi42OVEyNDMuOTkgMjM0LjQ1IDI0Ni42OSAyMzQuNjZRMjQ3LjExIDIzNC43NCAyNDcuMzIgMjM0LjkxUTI0Ny41MyAyMzUuMDggMjQ3LjUzIDIzNS4zM1EyNDcuNTMgMjM1LjY2IDI0Ny4yOCAyMzUuODNRMjQ3LjAzIDIzNiAyNDYuNjEgMjM2SDE5Ny4yM1ExOTYuODMgMjM2IDE5Ni41OSAyMzUuOFExOTYuMzQgMjM1LjYgMTk2LjM0IDIzNS4yNlExOTYuMzQgMjM0Ljg2IDE5Ni42MiAyMzQuNzNRMTk2LjkxIDIzNC42IDE5Ny4zMiAyMzQuNTJMMjAyLjAzIDIzMy43OFEyMDMuMDcgMjMzLjYxIDIwMy41IDIzMi40OVEyMDMuOTIgMjMxLjM2IDIwMi40NyAyMjguMjlaTTE2OC43MiAyMzEuMVExNjguNzIgMjMyLjEzIDE2OS43IDIzMi43MVExNzAuNjkgMjMzLjMgMTcyLjUyIDIzMy42M0wxNzcuODcgMjM0LjU0UTE3OC41OSAyMzQuNjIgMTc4Ljg3IDIzNC43OFExNzkuMTYgMjM0Ljk0IDE3OS4xNiAyMzUuMzVRMTc5LjE2IDIzNS41OSAxNzguOTEgMjM1Ljc5UTE3OC42NyAyMzYgMTc4LjE4IDIzNkgxMjUuNjNRMTI1LjE0IDIzNiAxMjQuOSAyMzUuNzlRMTI0LjY1IDIzNS41OSAxMjQuNjUgMjM1LjM1UTEyNC42NSAyMzQuNzcgMTI1Ljk0IDIzNC41NEwxMzEuMjkgMjMzLjYzUTEzMy4yIDIzMy4zIDEzNC4xNCAyMzIuNzFRMTM1LjA5IDIzMi4xMyAxMzUuMDkgMjMxLjFWMTIwLjVRMTM1LjA5IDExOS40NyAxMzQuMTQgMTE4Ljg4UTEzMy4yIDExOC4yOSAxMzEuMjkgMTE3Ljk3TDEyNS45NCAxMTcuMDZRMTI0LjY1IDExNi44MyAxMjQuNjUgMTE2LjI1UTEyNC42NSAxMTYgMTI0LjkgMTE1LjhRMTI1LjE0IDExNS42IDEyNS42MyAxMTUuNkgxNzguMThRMTc4LjY3IDExNS42IDE3OC45MSAxMTUuOFExNzkuMTYgMTE2IDE3OS4xNiAxMTYuMjVRMTc5LjE2IDExNi44MyAxNzcuODcgMTE3LjA2TDE3Mi41MiAxMTcuOTdRMTcwLjY5IDExOC4yOSAxNjkuNyAxMTguODhRMTY4LjcyIDExOS40NyAxNjguNzIgMTIwLjVaTTM2MS4wOCAxNTguNVEzNjEuMDggMTY3LjEyIDM1Ny4xMiAxNzQuMDVRMzUzLjE2IDE4MC45OCAzNDUuODYgMTg1LjZRMzM4LjU2IDE5MC4yMSAzMjguMzQgMTkyLjA1UTMyNi4zNiAxOTIuMzggMzI0LjI2IDE5Mi42M1EzMjIuMTUgMTkyLjg4IDMxOS45NyAxOTNRMzE3Ljc5IDE5My4xMiAzMTUuNDkgMTkzLjEyUTMwNy44NyAxOTMuMTIgMzAyLjkzIDE5Mi4yUTI5OCAxOTEuMjggMjk0LjU5IDE4OS42MVEyOTEuMTkgMTg3LjkzIDI4OC4wOCAxODUuNTdMMjg5LjA2IDE4My45NVEyOTEuNzIgMTg2LjE1IDI5NC4zMSAxODcuNVEyOTYuOSAxODguODUgMjk5LjgzIDE4OS40NlEzMDIuNzYgMTkwLjA2IDMwNi40NCAxOTAuMDZRMzE1LjggMTkwLjA2IDMyMS41NCAxODMuMTdRMzI3LjI4IDE3Ni4yOCAzMjcuMjggMTYwLjdRMzI3LjI4IDE0OC4yMSAzMjMuMzEgMTM4LjQ1UTMxOS4zMyAxMjguNjkgMzEyLjc5IDEyMy4xM1EzMDYuMjUgMTE3LjU2IDI5OC41MSAxMTcuNTZIMjkzLjkxVjIyOS40UTI5My45MSAyMzEuMzYgMjk0LjgyIDIzMi4yOVEyOTUuNzMgMjMzLjIyIDI5Ny43MSAyMzMuNjNMMzAzLjA2IDIzNC41NFEzMDMuNzggMjM0LjYyIDMwNC4wNyAyMzQuNzhRMzA0LjM1IDIzNC45NCAzMDQuMzUgMjM1LjM1UTMwNC4zNSAyMzYgMzAzLjM3IDIzNkgyNTAuODJRMjUwLjMzIDIzNiAyNTAuMDkgMjM1Ljc5UTI0OS44NCAyMzUuNTkgMjQ5Ljg0IDIzNS4zNVEyNDkuODQgMjM0Ljc3IDI1MS4xMyAyMzQuNTRMMjU2LjQ4IDIzMy42M1EyNTguNDcgMjMzLjIyIDI1OS4zOCAyMzIuMjlRMjYwLjI4IDIzMS4zNiAyNjAuMjggMjI5LjRWMTIwLjVRMjYwLjI4IDExOS40NyAyNTkuMzQgMTE4Ljg4UTI1OC4zOSAxMTguMjkgMjU2LjQ4IDExNy45N0wyNTEuMTMgMTE3LjA2UTI0OS44NCAxMTYuODMgMjQ5Ljg0IDExNi4yNVEyNDkuODQgMTE2IDI1MC4wOSAxMTUuOFEyNTAuMzMgMTE1LjYgMjUwLjgyIDExNS42SDI5OC4zNlEzMTcuNjYgMTE1LjYgMzMxLjc0IDEyMC44N1EzNDUuODEgMTI2LjE0IDM1My40NSAxMzUuNzVRMzYxLjA4IDE0NS4zNyAzNjEuMDggMTU4LjVaTTMwNC44NCAxOTEuMTkgMzM1Ljk4IDE4Ny43MiAzNjAuMjYgMjI5LjY3UTM2MS41NSAyMzEuODEgMzYyLjk2IDIzMi44OFEzNjQuMzcgMjMzLjk0IDM2Ni4zNiAyMzQuNTRRMzY3LjA4IDIzNC43NyAzNjcuMzYgMjM0Ljg2UTM2Ny42NSAyMzQuOTQgMzY3LjY1IDIzNS4zNVEzNjcuNjUgMjM1LjU5IDM2Ny40IDIzNS43OVEzNjcuMTYgMjM2IDM2Ni42NyAyMzZIMzE5LjY1UTMxOC42NyAyMzYgMzE4LjY3IDIzNS4zNVEzMTguNjcgMjM0Ljk0IDMxOC45OSAyMzQuODlRMzE5LjMyIDIzNC44NSAzMTkuOTYgMjM0LjU0TDMyMi40MiAyMzMuNzFRMzI0LjY5IDIzMi44NCAzMjUuNDkgMjMxLjY1UTMyNi4zIDIzMC40NiAzMjQuNjIgMjI3LjQ3Wk0zODguMjEgMTg5Ljg0SDQzMC4yNEw0MzAuNTcgMTkxLjhIMzg3LjcxWk0zOTYuNjYgMjM1LjM1UTM5Ni42NiAyMzUuNTkgMzk2LjQ2IDIzNS43OVEzOTYuMjYgMjM2IDM5NS44NSAyMzZIMzY0LjIyUTM2My44MiAyMzYgMzYzLjYyIDIzNS43OVEzNjMuNDEgMjM1LjU5IDM2My40MSAyMzUuMzVRMzYzLjQxIDIzNC45NCAzNjMuNzMgMjM0Ljc4UTM2NC4wNiAyMzQuNjIgMzY0LjM3IDIzNC41NEwzNjYuNDcgMjMzLjg0UTM2OS44NyAyMzIuNjQgMzczLjUgMjI4LjczUTM3Ny4xNCAyMjQuODIgMzc5LjI4IDIxNy40NEw0MDQuNDIgMTI5LjYxUTQwNS43MSAxMjUuMDkgNDA0LjY2IDEyMi4zOVE0MDMuNjEgMTE5LjY5IDQwMS4yMSAxMTcuOTlRMzk5Ljk0IDExNi45OCAzOTkuMyAxMTYuNzhRMzk4LjY2IDExNi41NyAzOTguNjYgMTE2LjI1UTM5OC42NiAxMTUuODUgMzk4LjkxIDExNS43MlEzOTkuMTUgMTE1LjYgMzk5LjY0IDExNS42SDQ0Mi41OFE0NDMuMDYgMTE1LjYgNDQzLjMgMTE1LjcyUTQ0My41NCAxMTUuODUgNDQzLjU0IDExNi4yNVE0NDMuNTQgMTE2LjU3IDQ0Mi45OCAxMTYuODlRNDQyLjQzIDExNy4yMiA0NDEuMDEgMTE3Ljg0UTQzOS42NiAxMTguMyA0MzkuMjYgMTE5LjMyUTQzOC44NiAxMjAuMzMgNDM5LjY5IDEyMy4wM0w0NzMuMjQgMjI5LjkzUTQ3My44NiAyMzEuNzkgNDc1IDIzMi44NVE0NzYuMTMgMjMzLjkyIDQ3Ny42NiAyMzQuMzFRNDc4LjM4IDIzNC41NCA0NzguNjYgMjM0Ljc0UTQ3OC45NCAyMzQuOTQgNDc4Ljk0IDIzNS4zNVE0NzguOTQgMjM1LjU5IDQ3OC42OSAyMzUuNzlRNDc4LjQ1IDIzNiA0NzcuOTcgMjM2SDQzMS40NlE0MzAuOTkgMjM2IDQzMC43NCAyMzUuNzlRNDMwLjUgMjM1LjU5IDQzMC41IDIzNS4zNVE0MzAuNSAyMzQuOTQgNDMwLjc5IDIzNC44NlE0MzEuMDggMjM0Ljc3IDQzMS43OSAyMzQuNTRMNDM1LjAxIDIzMy43M1E0MzcuNDEgMjMzLjAyIDQzNy44NSAyMzEuODZRNDM4LjMgMjMwLjcgNDM3LjU1IDIyOC4yNEw0MDYuMTggMTI4LjMxTDQwOC43NiAxMjEuNjRMMzgxLjE2IDIxNy45MVEzODAgMjIxLjk0IDM4MS40MSAyMjUuMDdRMzgyLjgxIDIyOC4yIDM4Ni4wNSAyMzAuNDFRMzg5LjI4IDIzMi42MSAzOTMuNyAyMzMuOTdMMzk1LjY4IDIzNC41NFEzOTYuMjUgMjM0LjY5IDM5Ni40NSAyMzQuODZRMzk2LjY2IDIzNS4wMiAzOTYuNjYgMjM1LjM1Wk01NTAuOCAxMTYuMjVRNTUwLjggMTE2IDU1MS4wMSAxMTUuOFE1NTEuMjEgMTE1LjYgNTUxLjYxIDExNS42SDU4MC44MVE1ODEuMjIgMTE1LjYgNTgxLjQyIDExNS44UTU4MS42MiAxMTYgNTgxLjYyIDExNi4yNVE1ODEuNjIgMTE2LjU3IDU4MS4zOCAxMTYuNzRRNTgxLjE0IDExNi45IDU4MC42NiAxMTcuMDZMNTc4LjU2IDExNy44NFE1NzQuNzQgMTE5LjM2IDU3MS4yIDEyMy4zOFE1NjcuNjUgMTI3LjQgNTY1Ljc2IDEzNC4xNkw1NDEuNDYgMjIwLjIyUTU0MC45MSAyMjIuNDIgNTQwLjc4IDIyNC4yN1E1NDAuNjUgMjI2LjExIDU0MC42NSAyMjguMTRWMjM0Ljk5UTU0MC42NSAyMzUuNDggNTQwLjQ5IDIzNS43NFE1NDAuMzIgMjM2IDUzOS44MSAyMzZINTA5LjQ1UTUwOC45NSAyMzYgNTA4LjcgMjM1Ljc0UTUwOC40NSAyMzUuNDggNTA4LjQ1IDIzNC45OVYyMjguMjJRNTA4LjQ1IDIyNy4wNCA1MDcuOTggMjI1LjI0UTUwNy41MSAyMjMuNDQgNTA2Ljg1IDIyMS4zNUw0NzYuMjYgMTIyLjA4UTQ3NS42NyAxMjAuMzMgNDc1LjA5IDExOS40NlE0NzQuNTIgMTE4LjU5IDQ3My41NyAxMTguMjdMNDcwLjc3IDExNy4yMlE0NjkuNDggMTE2LjY2IDQ2OS40OCAxMTYuMjVRNDY5LjQ4IDExNiA0NjkuNzIgMTE1LjhRNDY5Ljk3IDExNS42IDQ3MC40NCAxMTUuNkg1MTguODJRNTE5LjMgMTE1LjYgNTE5LjU0IDExNS44UTUxOS43OCAxMTYgNTE5Ljc4IDExNi4yNVE1MTkuNzggMTE2LjU3IDUxOS40OSAxMTYuN1E1MTkuMiAxMTYuODMgNTE4LjQ5IDExNy4wNkw1MTQuNTQgMTE3Ljk2UTUxMi4yNCAxMTguNTggNTExLjc3IDExOS43NVE1MTEuMzEgMTIwLjkxIDUxMi4wNCAxMjMuMzZMNTQwLjY2IDIxOS4xNEw1MzcuOTkgMjI1LjMyTDU2My43MiAxMzQuNDdRNTY1LjI5IDEyOC45NiA1NjMuMzQgMTI0LjM0UTU2MS4zOSAxMTkuNzIgNTU0LjE5IDExNy42NUw1NTEuNzggMTE3LjA2UTU1MS4yMSAxMTYuOSA1NTEuMDEgMTE2Ljc0UTU1MC44IDExNi41NyA1NTAuOCAxMTYuMjVaTTYyMS4wOCAxNzEuNDNINjM4LjAyUTY0NS45OCAxNzEuNDMgNjQ5LjkyIDE2Ny44OVE2NTMuODUgMTY0LjM0IDY1NS41MSAxNTQuNjRRNjU1LjY2IDE1NCA2NTUuODYgMTUzLjgzUTY1Ni4wNiAxNTMuNjYgNjU2LjMgMTUzLjY2UTY1Ny4wNCAxNTMuNjUgNjU3LjMgMTU0LjY4TDY2Ny4yOSAxODcuNzlRNjY3LjQ2IDE4OC4yOSA2NjcuMzQgMTg4LjYxUTY2Ny4yMSAxODguOTQgNjY2Ljk3IDE4OS4xUTY2Ni43MiAxODkuMTcgNjY2LjQ0IDE4OS4yUTY2Ni4xNiAxODkuMjIgNjY1LjY4IDE4OC43NVE2NjAuODggMTgyLjU5IDY1Ny4xMyAxNzkuMjVRNjUzLjM4IDE3NS45MSA2NDkuNDkgMTc0LjY1UTY0NS42MSAxNzMuMzkgNjQwLjUxIDE3My4zOUg2MjEuMDhaTTU4Mi4wOCAxMTYuMjVRNTgyLjA4IDExNiA1ODIuMzMgMTE1LjhRNTgyLjU3IDExNS42IDU4My4wNiAxMTUuNkg2NjEuN1E2NjMuNzkgMTE1LjYgNjY1LjU1IDExNS4xUTY2Ny4zIDExNC42IDY2OC41IDExNC4xUTY2OS43MSAxMTMuNiA2NzAuMDQgMTEzLjZRNjcwLjI5IDExMy42IDY3MC40NiAxMTMuOTdRNjcwLjYzIDExNC4zMyA2NzAuODkgMTE1LjU4TDY3OS4xMSAxNTAuMjJRNjc5LjI4IDE1MC45NSA2NzkuMTYgMTUxLjIzUTY3OS4wMyAxNTEuNTEgNjc4Ljc4IDE1MS42N1E2NzguNTQgMTUxLjc1IDY3OC4zIDE1MS42M1E2NzguMDUgMTUxLjUxIDY3Ny42NSAxNTEuMDJRNjcwLjE2IDE0MC41MSA2NjQuMzggMTMzLjk3UTY1OC42MSAxMjcuNDMgNjUzLjg0IDEyMy44M1E2NDkuMDcgMTIwLjIzIDY0NC43NCAxMTguODlRNjQwLjQxIDExNy41NiA2MzUuOCAxMTcuNTZINjI2LjE1VjIyOS44NlE2MjYuMTUgMjMxLjk1IDYyNy4yNiAyMzIuOTlRNjI4LjM3IDIzNC4wNCA2MzAuNDMgMjM0LjA0SDYzNy4wOFE2NDIuNDQgMjM0LjA0IDY0OC4zNCAyMzAuNzNRNjU0LjI0IDIyNy40MyA2NjEuNzggMjE4LjQzUTY2OS4zMiAyMDkuNDQgNjc5LjQ2IDE5Mi4yOFE2NzkuODcgMTkxLjc5IDY4MC4xMSAxOTEuNjFRNjgwLjM2IDE5MS40MyA2ODAuNjEgMTkxLjU5UTY4MC44NyAxOTEuNjcgNjgwLjk5IDE5Mi4wMVE2ODEuMTEgMTkyLjM1IDY4MC45NCAxOTMuMDlMNjcxLjA3IDIzNlE2NzAuODEgMjM3LjI1IDY3MC42NCAyMzcuNjJRNjcwLjQ3IDIzOCA2NzAuMjIgMjM4UTY2OS44NCAyMzggNjY4LjYyIDIzNy41UTY2Ny40IDIzNyA2NjUuNiAyMzYuNVE2NjMuOCAyMzYgNjYxLjU0IDIzNkg1ODMuMDZRNTgyLjU3IDIzNiA1ODIuMzMgMjM1Ljc5UTU4Mi4wOCAyMzUuNTkgNTgyLjA4IDIzNS4zNVE1ODIuMDggMjM0Ljc3IDU4My4zNyAyMzQuNTRMNTg4LjcyIDIzMy42M1E1OTAuNjMgMjMzLjMgNTkxLjU4IDIzMi43MVE1OTIuNTIgMjMyLjEzIDU5Mi41MiAyMzEuMVYxMjAuNVE1OTIuNTIgMTE5LjQ3IDU5MS41OCAxMTguODhRNTkwLjYzIDExOC4yOSA1ODguNzIgMTE3Ljk3TDU4My4zNyAxMTcuMDZRNTgyLjA4IDExNi44MyA1ODIuMDggMTE2LjI1Wk03MzQuNDkgMjM3Ljc0UTcyNy4xNCAyMzcuNzQgNzIyLjM1IDIzNS41MlE3MTcuNTUgMjMzLjMgNzE0Ljg0IDIzMS4wOFE3MTIuMTQgMjI4Ljg2IDcxMS4xIDIyOC44NlE3MTAuMyAyMjguODYgNzA4LjUyIDIzMC4yOVE3MDYuNzMgMjMxLjcxIDcwNC42NCAyMzMuNlE3MDIuNTUgMjM1LjQ5IDcwMC42OSAyMzYuOTJRNjk4LjgzIDIzOC4zNCA2OTcuOCAyMzguMzRRNjk3LjIzIDIzOC4zNCA2OTYuNDggMjM3Ljc4UTY5NS43NCAyMzcuMjMgNjk1LjU2IDIzNi40M0w2ODkuNjggMTk1LjE3UTY4OS42IDE5NC40NSA2ODkuNjggMTk0LjEyUTY4OS43NSAxOTMuNzkgNjg5Ljk5IDE5My43UTY5MC4yNCAxOTMuNTMgNjkwLjU3IDE5My43NFE2OTAuOSAxOTMuOTUgNjkxLjE0IDE5NC4zNlE3MDAuMSAyMTEuMzIgNzA3LjI3IDIyMC4yN1E3MTQuNDQgMjI5LjIyIDcyMC40MSAyMzIuNVE3MjYuMzggMjM1Ljc4IDczMS43IDIzNS43OFE3NDAuMTUgMjM1Ljc4IDc0NS4xOSAyMzEuMzdRNzUwLjIyIDIyNi45NyA3NTAuMjIgMjE3LjczUTc1MC4yMiAyMTEuNyA3NDcuOTIgMjA2Ljk1UTc0NS42MiAyMDIuMTkgNzQwLjIgMTk4LjQxUTczNC43NyAxOTQuNjIgNzI1LjQ3IDE5MS41UTcxMS4zMiAxODYuNjggNzAyLjc4IDE4MC42MlE2OTQuMjQgMTc0LjU2IDY5MC40IDE2Ny4wNlE2ODYuNTcgMTU5LjU2IDY4Ni41NyAxNTAuMjJRNjg2LjU3IDEzOS40NyA2OTIuMTggMTMxLjI4UTY5Ny44IDEyMy4wOCA3MDcuOCAxMTguNDhRNzE3LjggMTEzLjg4IDczMS4wMyAxMTMuODhRNzM3LjM1IDExMy44OCA3NDEuNjMgMTE1LjMyUTc0NS45IDExNi43NiA3NDguNTYgMTE4LjJRNzUxLjIxIDExOS42NCA3NTIuNjMgMTE5LjY0UTc1NC4xNSAxMTkuNjQgNzU3LjE5IDExOC4wNVE3NjAuMjQgMTE2LjQ2IDc2My4xOSAxMTQuODdRNzY2LjE1IDExMy4yOCA3NjcuNDggMTEzLjI4UTc2Ny45NiAxMTMuMjggNzY4LjQ0IDExMy42M1E3NjguOTEgMTEzLjk4IDc2OS4wOCAxMTQuNzJMNzc4LjU5IDE1NC41MlE3NzguNzQgMTU1LjIzIDc3OC42NCAxNTUuNTJRNzc4LjUzIDE1NS44MSA3NzguMjggMTU1Ljk5UTc3OC4wNCAxNTYuMDcgNzc3LjcxIDE1NS44N1E3NzcuMzggMTU1LjY3IDc3Ny4xMyAxNTUuMzNRNzY3LjMxIDEzOS4yOCA3NTkuNzQgMTMwLjc0UTc1Mi4xNyAxMjIuMiA3NDUuNzggMTE5LjAyUTczOS40IDExNS44NCA3MzMuMiAxMTUuODRRNzI1LjczIDExNS44NCA3MjAuOTYgMTIxLjAzUTcxNi4xOSAxMjYuMjEgNzE2LjE5IDEzNC45NVE3MTYuMTkgMTQxLjE3IDcxOC4zMyAxNDYuMDVRNzIwLjQ4IDE1MC45NCA3MjUuNTEgMTU0LjhRNzMwLjU1IDE1OC42NyA3MzkuMjIgMTYxLjcxUTc1NC4wNCAxNjYuODYgNzYyLjY2IDE3Mi43NFE3NzEuMjggMTc4LjYzIDc3NC45NCAxODUuNzJRNzc4LjYxIDE5Mi44MiA3NzguNjEgMjAxLjY5UTc3OC42MSAyMTEuNzUgNzczLjM2IDIxOS45MlE3NjguMTIgMjI4LjEgNzU4LjI1IDIzMi45MlE3NDguMzggMjM3Ljc0IDczNC40OSAyMzcuNzRaIi8+PHJlY3QgeD0iMTAwIiB5PSIyNjIiIHdpZHRoPSI3MDAiIGhlaWdodD0iMjIiIGZpbGw9InVybCgja3Ytc3RyaXBlKSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgyNiA4NCkgcm90YXRlKC0xNCkiPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0U0NTc3RiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTMwIC0xNCBxIDkgLTYgMTggMCB0IDE4IDAgdCAxOCAwIi8+PHBhdGggZD0iTTM0IDAgcSA5IC02IDE4IDAgdCAxOCAwIHQgMTggMCIvPjxwYXRoIGQ9Ik0zMCAxNCBxIDkgLTYgMTggMCB0IDE4IDAgdCAxOCAwIi8+PC9nPjxjaXJjbGUgcj0iMzQiIGZpbGw9IiMxRjJBNkIiIHN0cm9rZT0iI0U0NTc3RiIgc3Ryb2tlLXdpZHRoPSI0LjUiLz48Y2lyY2xlIHI9IjI2IiBmaWxsPSJub25lIiBzdHJva2U9IiNFNDU3N0YiIHN0cm9rZS13aWR0aD0iMS44Ii8+PHBhdGggZmlsbD0iI0U0NTc3RiIgZD0iTS03LjM3IDIuNjEgLTguNiAyLjg1IC01LjYxIC01LjE2US01LjM2IC01LjgxIC01LjA1IC02LjA1US00LjczIC02LjMgLTQuMTYgLTYuM0gtMC42OFEtMC4zMSAtNi4zIC0wLjEzIC02LjE1UTAuMDQgLTYgMC4wNCAtNS43M1EwLjA0IC01LjUgLTAuMDcgLTUuMzRRLTAuMTkgLTUuMTkgLTAuNCAtNS4xMUwtMC44MSAtNC45OFEtMS4xIC00Ljg4IC0xLjIxIC00LjcyUS0xLjMxIC00LjU2IC0xLjI5IC00LjIxTC0wLjY1IDQuOThRLTAuNjMgNS4zMiAtMC41MyA1LjQ2US0wLjQzIDUuNiAtMC4xOCA1LjY4TDAuMjIgNS44MVEwLjQzIDUuODggMC41MyA2LjAzUTAuNjQgNi4xOCAwLjY0IDYuNFEwLjY0IDYuNjYgMC40NiA2LjgzUTAuMjggNyAtMC4wOSA3SC01LjI0US01LjYyIDcgLTUuOCA2Ljg0US01Ljk4IDYuNjkgLTUuOTggNi40M1EtNS45OCA2LjIxIC01Ljg3IDYuMDVRLTUuNzcgNS45IC01LjUyIDUuODFMLTUuMTEgNS42OFEtNC44MiA1LjU4IC00LjcxIDUuNDNRLTQuNjEgNS4yOCAtNC42MyA0Ljk3TC01LjM2IC00LjY0TC00LjI1IC00Ljc0TC04LjExIDUuNjVRLTguMzUgNi4yOSAtOC41OSA2LjQ3US04Ljg0IDYuNjQgLTkuMTggNi42NFEtOS40MyA2LjY0IC05LjYzIDYuNThRLTkuODMgNi41MiAtMTAuMDEgNi4zUS0xMC4xOSA2LjA4IC0xMC4zOCA1LjZMLTE0LjM0IC00LjM5TC0xMy4yOCAtNC42M0wtMTQuMDMgNC42MlEtMTQuMDcgNS4wNyAtMTMuODMgNS4zMVEtMTMuNiA1LjU1IC0xMy4yMyA1LjczTC0xMi45MiA1Ljg4US0xMi43NiA1Ljk2IC0xMi42OCA2LjA5US0xMi41OSA2LjIxIC0xMi41OSA2LjQxUS0xMi41OSA2LjY3IC0xMi43NyA2Ljg0US0xMi45NCA3IC0xMy4zMSA3SC0xNi4yUS0xNi41NyA3IC0xNi43NSA2Ljg0US0xNi45MiA2LjY5IC0xNi45MiA2LjQzUS0xNi45MiA2LjE3IC0xNi43OCA2LjAzUS0xNi42NCA1Ljg5IC0xNi40MiA1Ljc5TC0xNi4xNyA1LjY5US0xNS44NiA1LjU1IC0xNS42NCA1LjNRLTE1LjQyIDUuMDYgLTE1LjM5IDQuNjFMLTE0LjcgLTMuODJRLTE0LjY1IC00LjM2IC0xNC43NiAtNC42MlEtMTQuODcgLTQuODcgLTE1LjE4IC00Ljk4TC0xNS41NyAtNS4xMVEtMTUuODEgLTUuMTkgLTE1LjkyIC01LjM0US0xNi4wNCAtNS40OSAtMTYuMDQgLTUuNzNRLTE2LjA0IC02LjMgLTE1LjMxIC02LjNILTExLjg2US0xMS4zMyAtNi4zIC0xMS4wMiAtNi4wOFEtMTAuNyAtNS44NiAtMTAuNDQgLTUuMTlaTTE0LjU0IDQuOTJRMTQuNzQgNS4yMiAxNC44OSA1LjM4UTE1LjAzIDUuNTQgMTUuMiA1LjYzUTE1LjM3IDUuNzIgMTUuNjIgNS44MVExNS44NiA1LjkxIDE1Ljk5IDYuMDZRMTYuMTIgNi4yMSAxNi4xMiA2LjQzUTE2LjEyIDYuNjkgMTUuOTQgNi44NVExNS43NiA3IDE1LjM5IDdIOS42N1E5LjMgNyA5LjEyIDYuODVROC45NCA2LjY5IDguOTQgNi40M1E4Ljk0IDYuMTkgOS4wNyA2LjA0UTkuMiA1Ljg5IDkuNDkgNS43OFE5LjczIDUuNyA5LjgyIDUuNTVROS45MiA1LjQgOS44OCA1LjE4UTkuODQgNC45NiA5LjY1IDQuNjdMMy43NSAtNC4zNVEzLjYyIC00LjU3IDMuNSAtNC43MVEzLjM4IC00Ljg1IDMuMjQgLTQuOTRRMy4wOSAtNS4wMyAyLjg4IC01LjExUTIuNjEgLTUuMjQgMi41MSAtNS4zOFEyLjQxIC01LjUxIDIuNDEgLTUuNzNRMi40MSAtNiAyLjU4IC02LjE1UTIuNzYgLTYuMyAzLjEzIC02LjNIOC42MVE4Ljk5IC02LjMgOS4xNCAtNi4xNVE5LjMgLTUuOTkgOS4zIC01LjczUTkuMyAtNS41IDkuMjIgLTUuMzZROS4xNSAtNS4yMiA4Ljk0IC01LjE1TDguNjMgLTUuMDZROC4zNiAtNC45OSA4LjM0IC00LjgyUTguMzEgLTQuNjUgOC41MyAtNC4zMVpNMTAuNCAwLjQ3IDkuMDIgMC4wOCAxMS45OCAtMy44OFExMi4zIC00LjMyIDEyLjI2IC00LjYxUTEyLjIyIC00Ljg5IDExLjg3IC01LjAzTDExLjYyIC01LjEzUTExLjQ0IC01LjIxIDExLjMyIC01LjM2UTExLjIxIC01LjUxIDExLjIxIC01LjczUTExLjIxIC02IDExLjM3IC02LjE1UTExLjU0IC02LjMgMTEuOSAtNi4zSDE0LjgzUTE1LjU1IC02LjMgMTUuNTUgLTUuNzVRMTUuNTUgLTUuNTMgMTUuMzkgLTUuMzdRMTUuMjMgLTUuMjEgMTQuOTEgLTUuMDVRMTQuNTMgLTQuODcgMTQuMjMgLTQuNTNRMTMuOTMgLTQuMTggMTMuNCAtMy40OVpNNy44NyAwLjA0IDkuMjQgMC41MSA2LjAzIDQuNjdRNS42OCA1LjEzIDUuNzQgNS40UTUuNzkgNS42NyA2LjExIDUuOEw2LjMxIDUuODdRNi41MSA1Ljk3IDYuNjEgNi4wOVE2LjcxIDYuMjIgNi43MSA2LjQzUTYuNzEgNi42OSA2LjU0IDYuODRRNi4zNyA3IDYuMDIgN0gzLjA4UTIuNzEgNyAyLjU0IDYuODRRMi4zNiA2LjY5IDIuMzYgNi40M1EyLjM2IDYuMjQgMi40NyA2LjFRMi41OSA1Ljk2IDIuODggNS44MVEzLjI5IDUuNiAzLjU5IDUuMzdRMy44OSA1LjE0IDQuMTUgNC44NFE0LjQgNC41NCA0LjY5IDQuMTdaIi8+PC9nPjwvc3ZnPgo=" alt="KRAVES" width="260" height="80"></p>
     <p>Viajes y experiencias curadas · Salidas desde la Ciudad de México</p>
     <p><a href="#como">Cómo funciona</a> · <a href="#plenitud">Plenitud</a> · <a href="#contacto">Escríbenos</a> · <a href="#aviso-de-privacidad">Aviso de privacidad</a></p>
+    <p class="foot-small foot-pixel">Usamos el píxel de Meta para medir anuncios. Más información en el <a href="#aviso-de-privacidad">Aviso de privacidad</a>.</p>
     <p class="foot-small">© 2026 KRAVES · kraves.mx</p>
   </footer>
 
@@ -997,7 +1031,17 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1.5p
       <p>Te responderemos en un máximo de 20 días hábiles. Si procede, haremos efectiva la solicitud dentro de los 15 días hábiles siguientes a la respuesta. La revocación del consentimiento no puede tener efectos retroactivos, y en algunos casos no podremos atenderla de inmediato si debemos conservar datos por una obligación legal o para concluir un viaje en curso.</p>
 
       <h2>6. Cookies y tecnologías similares</h2>
-      <p>Este sitio usa el Pixel de Meta, una herramienta de Meta Platforms que, mediante cookies y tecnologías similares, registra tu visita (por ejemplo, la página que ves, tu navegador y tu dirección IP) para medir el alcance de nuestros anuncios y mostrarte publicidad de KRAVES en Facebook e Instagram. Meta trata esa información conforme a su propia política de privacidad. Puedes limitar estos anuncios desde la configuración de anuncios de tu cuenta de Facebook o Instagram, o bloquear las cookies de terceros en tu navegador.</p>
+      <h3>Píxel de Meta</h3>
+      <p>Usamos el píxel de Meta Platforms para medir y mejorar nuestros anuncios en Facebook e Instagram.</p>
+      <p>Cuando visitas este sitio, el píxel puede recopilar datos técnicos de tu visita: las páginas que ves, los clics en botones (por ejemplo, los de WhatsApp o del formulario), tu dirección IP y el tipo de navegador y dispositivo que usas. Para hacerlo puede usar cookies, como <code>_fbp</code>.</p>
+      <p>Meta trata esos datos conforme a su propia <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener">política de privacidad</a>.</p>
+      <p>Puedes limitarlo de tres formas:</p>
+      <ul>
+        <li>Bloquear las cookies de terceros desde la configuración de tu navegador.</li>
+        <li>Usar un bloqueador de anuncios.</li>
+        <li>Ajustar tus <a href="https://www.facebook.com/adpreferences" target="_blank" rel="noopener">preferencias de anuncios en Meta</a>.</li>
+      </ul>
+      <h3>Formulario de HubSpot</h3>
       <p>El formulario de contacto lo provee HubSpot, que puede usar cookies o tecnologías similares para funcionar y prevenir abusos. Puedes bloquearlas o borrarlas desde la configuración de tu navegador; si lo haces, el formulario podría no funcionar, y siempre puedes contactarnos por WhatsApp.</p>
 
       <h2>7. Cambios a este aviso</h2>
@@ -1023,17 +1067,39 @@ const waLink = (text) =>
 const track = (event, params) => {
   if (typeof window.fbq === "function") window.fbq("track", event, params);
 };
-const lineaDe = (text) =>
-  /plenitud/i.test(text) ? "Plenitud" : /viaje a ciegas/i.test(text) ? "Viaje a Ciegas" : "General";
+
+// Lead al hacer clic en cualquier enlace de WhatsApp o del formulario de HubSpot.
+// Un solo listener para toda la página: revisa el href del enlace clicado.
+document.addEventListener("click", (e) => {
+  const a = e.target.closest && e.target.closest("a[href]");
+  if (!a) return;
+  const href = a.href;
+  if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) {
+    track("Lead", { content_name: "whatsapp" });
+  } else if (/^https:\/\/[^/]*share\.hsforms\.com\//.test(href)) {
+    track("Lead", { content_name: "formulario_viaje_a_ciegas" });
+  }
+}, true);
+
+// Parámetros UTM de la visita: se pasan a los enlaces del formulario de HubSpot
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
 
 document.addEventListener("DOMContentLoaded", () => {
   // Enlaces directos a WhatsApp
   document.querySelectorAll("[data-wa]").forEach((a) => {
     a.href = waLink(a.dataset.wa);
-    a.addEventListener("click", () =>
-      track("Contact", { content_name: lineaDe(a.dataset.wa), content_category: "WhatsApp" })
-    );
   });
+
+  // Enlaces al formulario de HubSpot: conservan los UTM con los que llegó la visita
+  const visita = new URLSearchParams(window.location.search);
+  const utms = UTM_KEYS.filter((k) => visita.get(k));
+  if (utms.length) {
+    document.querySelectorAll('a[href*="share.hsforms.com"]').forEach((a) => {
+      const url = new URL(a.href);
+      utms.forEach((k) => url.searchParams.set(k, visita.get(k)));
+      a.href = url.toString();
+    });
+  }
 
   // Formulario de HubSpot (sección Escríbenos): el código de HubSpot avisa
   // a la página cuando el envío se completa
@@ -1041,7 +1107,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const hsEnviado = () => {
     if (hsLead) return;
     hsLead = true;
-    track("Lead", { content_name: "General", content_category: "Formulario HubSpot" });
+    track("Lead", { content_name: "formulario_contacto" });
   };
   window.addEventListener("hs-form-event:on-submission:success", hsEnviado);
   window.addEventListener("message", (e) => {
@@ -1074,7 +1140,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (d.get("con")) text += ` Viajo: ${d.get("con").toLowerCase()}.`;
       const status = sobre.querySelector("[role=status]");
       if (status) status.textContent = "Abriendo WhatsApp…";
-      track("Lead", { content_name: "Viaje a Ciegas", content_category: "Sobre" });
+      track("Lead", { content_name: "whatsapp", content_category: "sobre" });
       const win = window.open(waLink(text), "_blank", "noopener");
       if (!win) window.location.href = waLink(text);
     });
